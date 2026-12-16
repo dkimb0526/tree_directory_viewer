@@ -1,25 +1,42 @@
 #include <stdio.h>
 #include <dirent.h>
 
+void print_file(const char *name, int is_dir){
+
+    
+}
+
 int walk(const char *path){
     DIR *dir = opendir(path);
 
-    if (dir){
-        //printf("%s\n", dir);
-        
-        struct dirent *entry = readdir(dir);
-        while (entry != NULL){
-            printf("%s\n", (*entry).d_name);
-            entry = readdir(dir);
-
-        }
-        
-        closedir(dir);
-    }
-    else{
+    if (!dir){
         perror("opendir");
         return 1;
     }
+
+    struct dirent *dp;
+
+    while ((dp = readdir(dir)) != NULL){
+        //storing starting address of first string from directory
+        const char *name = dp -> d_name;
+        //printf("%s\n", name);
+
+        //ignore current directory or parent directory so u dont keep going
+        if (strcmp(name, ".") == 0 || strcmp(name, "..") ==0){
+            continue;
+        }
+
+        if (dp -> d_type == DT_DIR){
+            //is dir
+
+
+        }else{
+            //is file
+        }
+
+    }
+
+    closedir(dir);
     return 0;
 }
 
