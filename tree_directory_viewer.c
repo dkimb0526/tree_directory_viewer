@@ -41,6 +41,14 @@ int walk(const char *path){
             //is dir
             print_file(name, 1);
 
+            //walk to subtree
+            size_t len = strlen(path) + strlen(name) + 2;
+            char sub_path[len];
+            //print the path while storing into my sub_path var
+            snprintf(sub_path, len, "%s/%s", path, name);
+            //call walk on it again
+            walk(sub_path);
+
         }else{
             //is file
             print_file(name, 0);
