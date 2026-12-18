@@ -1,9 +1,20 @@
 #include <stdio.h>
 #include <dirent.h>
-
+#define BLUE "\e[1;34m"
+#define RESET "\e[0m"
+#include <string.h>
 void print_file(const char *name, int is_dir){
 
-    
+    if (is_dir){
+        printf(BLUE "%s\n" RESET, name);
+    }
+
+    else {
+
+        printf("%s\n", name);
+
+    }
+
 }
 
 int walk(const char *path){
@@ -28,10 +39,11 @@ int walk(const char *path){
 
         if (dp -> d_type == DT_DIR){
             //is dir
-
+            print_file(name, 1);
 
         }else{
             //is file
+            print_file(name, 0);
         }
 
     }
